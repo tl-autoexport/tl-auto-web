@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -184,20 +185,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="flex h-11 bg-[#07528b] text-white lg:hidden">
-        <div className="mx-auto flex min-h-11 w-full items-center justify-between gap-3 px-4 text-xs font-medium">
-          <button className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap" onClick={() => setDestinationOpen(true)} type="button">
-            <MapPin className="shrink-0" size={16} /><span className="max-w-[130px] truncate">{city.label}</span><ChevronDown className="shrink-0" size={13} />
-          </button>
-          <div className="flex items-center gap-4">
-            {socialLinks.filter(({ href }) => href).map(({ href, kind, label }) => (
-              <a key={label} href={href!} aria-label={label} className="transition hover:text-[#f6d37a]" rel="noreferrer" target="_blank"><SocialIcon kind={kind} size={18} /></a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <header className="sticky top-0 z-[70] border-b border-[#d9e5ef] bg-white text-[#111827] shadow-[0_4px_16px_rgba(15,53,84,0.08)]">
+      <header className="sticky top-0 z-[70] border-b border-[#d9e5ef] bg-white text-[#111827] max-lg:border-[#eef0f2] lg:shadow-[0_4px_16px_rgba(15,53,84,0.08)]">
         <div className="mx-auto flex min-h-[68px] max-w-[1440px] items-center justify-between gap-3 bg-white px-4 sm:min-h-[74px] sm:px-6 lg:min-h-[76px] xl:px-8">
           <Brand />
 
@@ -218,11 +206,11 @@ export function SiteHeader() {
             aria-controls="mobile-navigation"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
-            className="flex size-9 items-center justify-center rounded-md border border-[#c8d7e4] bg-white text-[#293448] sm:hidden"
+            className="flex size-9 items-center justify-center bg-white text-[#111827] sm:hidden"
             onClick={() => setMobileOpen((open) => !open)}
             type="button"
           >
-            {mobileOpen ? <X size={21} /> : <Menu size={21} />}
+            {mobileOpen ? <X size={21} /> : <Menu size={25} />}
           </button>
         </div>
 
@@ -274,6 +262,18 @@ export function SiteHeader() {
         <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
         <FloatingMessengerWidget />
       </header>
+      <div className="flex min-h-10 border-b border-[#eef0f2] bg-white text-[#111827] lg:hidden">
+        <div className="mx-auto flex min-h-10 w-full items-center justify-between gap-2 px-4 text-[11px] font-medium">
+          <button className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap" onClick={() => setDestinationOpen(true)} type="button">
+            <MapPin className="shrink-0" size={16} /><span className="max-w-[105px] truncate">{city.label}</span><ChevronDown className="shrink-0" size={13} />
+          </button>
+          <div className="flex shrink-0 items-center gap-[clamp(6px,2.6vw,16px)] border-l border-[#eef0f2] pl-2">
+            {socialLinks.filter(({ href }) => href).map(({ href, kind, label }) => (
+              <a key={label} href={href!} aria-label={label} className="transition hover:text-[#f6d37a]" rel="noreferrer" target="_blank"><SocialIcon kind={kind} size={16} /></a>
+            ))}
+          </div>
+        </div>
+      </div>
       <DestinationDialog
         cityId={city.id}
         countryCode={country.countryCode}
@@ -316,7 +316,16 @@ function DestinationDialog({ cityId, countryCode, onClose, onSelect, open }: { c
 function Brand() {
   return (
     <Link href="/" className="group flex shrink-0" aria-label="TL Auto — на главную">
-      <TlAutoLogo className="bg-white px-1 py-0.5 transition duration-200 group-hover:border-[#07528b]/40 group-hover:shadow-[0_10px_26px_rgba(7,82,139,0.16)]" priority />
+      <Image
+        alt=""
+        className="h-auto w-[39vw] max-w-[190px] lg:hidden"
+        height={112}
+        sizes="(max-width: 487px) 39vw, 190px"
+        src="/branding/tl-auto-mobile-wordmark.png"
+        width={462}
+        priority
+      />
+      <TlAutoLogo className="max-lg:hidden bg-white px-1 py-0.5 transition duration-200 group-hover:border-[#07528b]/40 group-hover:shadow-[0_10px_26px_rgba(7,82,139,0.16)]" priority />
     </Link>
   );
 }
