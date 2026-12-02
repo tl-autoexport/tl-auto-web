@@ -100,6 +100,22 @@ export function FinanceInquiryCard() {
                   <FormField label="Какой автомобиль интересует?" name="vehicle" placeholder="Марка и модель или ссылка на объявление" />
                   <FormField label="Какая сумма нужна в кредит?" name="amount" placeholder="Например, 1 500 000 ₽" />
 
+                  <label className="flex items-start gap-3 text-xs leading-5 text-[#647084]">
+                    <input
+                      className="mt-1 size-4 shrink-0 accent-[#956f2c]"
+                      name="personalDataConsent"
+                      required
+                      type="checkbox"
+                    />
+                    <span>
+                      Даю согласие на обработку персональных данных для ответа на обращение. Ознакомлен(а) с{" "}
+                      <a className="font-medium text-[#956f2c] underline underline-offset-2" href="/privacy" target="_blank" rel="noreferrer">
+                        Политикой конфиденциальности
+                      </a>
+                      .
+                    </span>
+                  </label>
+
                   {whatsAppUrl ? (
                     <div className="mt-1 rounded-2xl border border-[#cde9d8] bg-[#f1faf4] p-4">
                       <p className="text-sm font-semibold text-[#185b36]">Заявка подготовлена</p>
@@ -119,7 +135,6 @@ export function FinanceInquiryCard() {
                     </button>
                   )}
                 </form>
-                <p className="mt-4 text-[11px] leading-5 text-[#8792a2]">Нажимая «Оставить заявку», вы подготовите сообщение в WhatsApp. Оно будет отправлено только после подтверждения в WhatsApp.</p>
               </section>
             </div>,
             document.body,
