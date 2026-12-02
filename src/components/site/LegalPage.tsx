@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/site/SiteHeader";
 
 export function LegalPage({
   children,
@@ -13,9 +12,7 @@ export function LegalPage({
   title: string;
 }) {
   return (
-    <>
-      <SiteHeader />
-      <main className="flex-1 bg-[#f5f6f8] text-[#101827]">
+    <main className="flex-1 bg-[#f5f6f8] text-[#101827]">
         <div className="mx-auto max-w-4xl px-5 py-12 md:py-16">
           <p className="text-sm font-semibold text-[#956f2c]">{eyebrow}</p>
           <h1 className="mt-3 text-3xl font-semibold leading-tight md:text-5xl">
@@ -28,8 +25,7 @@ export function LegalPage({
             {children}
           </div>
         </div>
-      </main>
-    </>
+    </main>
   );
 }
 
