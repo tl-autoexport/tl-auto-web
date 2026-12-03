@@ -2,11 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  ChevronRight,
   MessageSquareQuote,
   Images,
   PlayCircle,
-  Sparkles,
 } from "lucide-react";
 import {
   getCatalogFacetCars,
@@ -19,6 +17,7 @@ import { PrototypeVehicleCard } from "@/components/home/PrototypeVehicleCard";
 import { StoryCarousel } from "@/components/home/StoryCarousel";
 import { ContactLocations } from "@/components/home/ContactLocations";
 import { FinanceInquiryCard } from "@/components/home/FinanceInquiryCard";
+import { VehicleRequestForm } from "@/components/home/VehicleRequestForm";
 
 export const revalidate = 60;
 
@@ -161,28 +160,7 @@ export default async function Home() {
       </section>
 
 
-      <section className="mx-auto max-w-7xl px-5 pb-12 pt-2">
-        <div className="grid gap-4 rounded-md bg-[#101827] p-6 text-white md:grid-cols-[1fr_auto] md:items-center md:p-8">
-          <div>
-            <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#7ce1c4]">
-              <Sparkles size={16} /> Подбор без регистрации
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold">
-              Не нашли подходящий вариант?
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
-              Откройте каталог, сохраните ссылку на интересующий автомобиль и
-              передайте её менеджеру вместе с параметрами поиска.
-            </p>
-          </div>
-          <Link
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#c7a55a] px-5 py-3 text-sm font-semibold text-[#15130f]"
-            href="/catalog"
-          >
-            Найти автомобиль <ChevronRight size={17} />
-          </Link>
-        </div>
-      </section>
+      <VehicleRequestForm />
       </div>
     </main>
   );
