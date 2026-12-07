@@ -26,7 +26,7 @@ export function VehicleRequestForm() {
       `Имя: ${String(data.get("name") ?? "").trim()}`,
       `Телефон: ${String(data.get("phone") ?? "").trim()}`,
       `E-mail: ${String(data.get("email") ?? "").trim() || "не указан"}`,
-      `Ссылка на объявление MKAR: ${String(data.get("mkarLink") ?? "").trim()}`,
+      `Ссылка на объявление Encar: ${String(data.get("mkarLink") ?? "").trim()}`,
       `Дополнительные пожелания: ${String(data.get("wishes") ?? "").trim() || "не указаны"}`,
     ].join("\n");
 
@@ -47,7 +47,7 @@ export function VehicleRequestForm() {
           <RequestField autoComplete="name" icon={UserRound} label="Ваше имя*" name="name" placeholder="Как к вам обращаться" />
           <RequestField autoComplete="tel" icon={Phone} label="Телефон*" name="phone" placeholder="+7" type="tel" />
           <RequestField autoComplete="email" className="sm:col-span-2" icon={Mail} label="E-mail (необязательно)" name="email" placeholder="name@example.com" type="email" />
-          <RequestField className="sm:col-span-2" icon={CarFront} label="Ссылка на объявление MKAR*" name="mkarLink" placeholder="Вставьте ссылку на автомобиль" type="url" />
+          <RequestField className="sm:col-span-2" icon={CarFront} label="Ссылка на объявление Encar*" name="mkarLink" placeholder="Вставьте ссылку на автомобиль" type="url" />
           <label className="grid gap-1.5 text-sm font-medium text-slate-200 sm:col-span-2">
             Дополнительные пожелания (необязательно)
             <span className="relative">
